@@ -1,0 +1,140 @@
+[
+  {
+    "doc_id": "citerag-spec-v1",
+    "title": "CiteRAG Platform Specification v1.0",
+    "filename": "citerag_platform_v1.md",
+    "doc_format": "md",
+    "version": "v1.0",
+    "date": "2026-06-15",
+    "source_url": "https://docs.citerag.local/specs/v1",
+    "chunk_count": 6,
+    "table_count": 1,
+    "content_hash": "f484cada6db2ba6a",
+    "headings": [
+      "Overview",
+      "Ingestion and Chunking Policy",
+      "Retrieval Architecture",
+      "Generation and Safety Controls",
+      "Version 1.0 Limits and Benchmarks",
+      "Known Legacy Error Codes"
+    ]
+  },
+  {
+    "doc_id": "citerag-spec-v2",
+    "title": "CiteRAG Platform Specification v2.0",
+    "filename": "citerag_platform_v2.md",
+    "doc_format": "md",
+    "version": "v2.0",
+    "date": "2026-12-19",
+    "source_url": "https://docs.citerag.local/specs/v2",
+    "chunk_count": 7,
+    "table_count": 1,
+    "content_hash": "e87340271c0d6220",
+    "headings": [
+      "Overview",
+      "Structure-Aware Chunking Policy",
+      "Hybrid Retrieval and Reranking Pipeline",
+      "Agentic Loop and Hard Budgets",
+      "Citation Verification and Abstention",
+      "Version 2.0 Limits and Configuration",
+      "Error Codes in v2.0"
+    ]
+  },
+  {
+    "doc_id": "deployment-freetier",
+    "title": "Free-Tier Cloud Deployment Guide",
+    "filename": "deployment_freetier_guide.html",
+    "doc_format": "html",
+    "version": "v1.3",
+    "date": "2026-12-12",
+    "source_url": "https://docs.citerag.local/ops/deployment-freetier",
+    "chunk_count": 11,
+    "table_count": 7,
+    "content_hash": "d7959149e9ccd518",
+    "headings": [
+      "Zero-Cost Hosting Architecture",
+      "Memory and CPU Constraints",
+      "Free-Tier Resource Comparison Table",
+      "Cold Start Handling",
+      "Deployment Monitoring Checklist"
+    ]
+  },
+  {
+    "doc_id": "eval-methodology",
+    "title": "Evaluation Harness & RAGAS Methodology Guide",
+    "filename": "evaluation_ragas_guide.md",
+    "doc_format": "md",
+    "version": "v1.2",
+    "date": "2026-12-02",
+    "source_url": "https://docs.citerag.local/eval/methodology",
+    "chunk_count": 6,
+    "table_count": 1,
+    "content_hash": "6794329c015b39ca",
+    "headings": [
+      "Golden Rule of Evaluation",
+      "Golden Set Composition and Anti-Leakage Split",
+      "Metric Definitions",
+      "Avoiding Judge Bias",
+      "Continuous Integration (CI) Evaluation Gate",
+      "Failure Taxonomy"
+    ]
+  },
+  {
+    "doc_id": "fastapi-ops",
+    "title": "FastAPI & Async Python Production Guide",
+    "filename": "fastapi_production_guide.md",
+    "doc_format": "md",
+    "version": "v2.1",
+    "date": "2026-11-04",
+    "source_url": "https://docs.citerag.local/engineering/fastapi-guide",
+    "chunk_count": 6,
+    "table_count": 1,
+    "content_hash": "432e0891ca971ba3",
+    "headings": [
+      "Why FastAPI for RAG Services",
+      "Streaming Responses Over SSE",
+      "Required SSE Event Sequence",
+      "Core REST API Endpoints",
+      "Validation, Request Limits, and Rate Limiting",
+      "Model Lifecycle Optimization"
+    ]
+  },
+  {
+    "doc_id": "retrieval-handbook",
+    "title": "Hybrid Retrieval, RRF & Reranking Handbook",
+    "filename": "hybrid_retrieval_handbook.md",
+    "doc_format": "md",
+    "version": "v1.4",
+    "date": "2026-11-28",
+    "source_url": "https://docs.citerag.local/engineering/retrieval-handbook",
+    "chunk_count": 7,
+    "table_count": 1,
+    "content_hash": "091237c113a7fa7d",
+    "headings": [
+      "Why Single Vector Search Fails",
+      "BM25 Keyword Search",
+      "Reciprocal Rank Fusion (RRF)",
+      "Cross-Encoder Reranking",
+      "Vector Database Selection & HNSW Parameters",
+      "Common Retrieval Error Codes"
+    ]
+  },
+  {
+    "doc_id": "security-cicd",
+    "title": "Security, Docker & CI/CD Policy",
+    "filename": "security_and_cicd_policy.md",
+    "doc_format": "md",
+    "version": "v1.5",
+    "date": "2026-12-10",
+    "source_url": "https://docs.citerag.local/ops/security-cicd",
+    "chunk_count": 6,
+    "table_count": 1,
+    "content_hash": "c2aadd3a4a8a591f",
+    "headings": [
+      "Secrets Hygiene",
+      "Containerization Standards",
+      "GitHub Actions CI Pipeline",
+      "Abuse Prevention & Cost Guardrails"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+name: CiteRAG CI & Evaluation Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend-tests-and-eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: ruff check app eval scripts tests
+
+      - name: Build offline indexes
+        run: |
+          python scripts/ingest.py
+          python scripts/build_index.py
+
+      - name: Run unit & API integration tests
+        run: pytest
+
+      - name: Run deterministic smoke evaluation
+        run: python -m eval.run --mode hybrid_rerank --split smoke --output eval/results/ci_smoke.json
+
+      - name: Enforce CI evaluation quality gate
+        run: python -m eval.ci_gate --baseline eval/baseline.json --candidate eval/results/ci_smoke.json --mode hybrid_rerank --tolerance 0.05
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install and build 3D React UI
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build

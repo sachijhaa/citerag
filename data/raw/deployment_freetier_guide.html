@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Free-Tier Cloud Deployment Guide</title>
+  <meta name="version" content="v1.3" />
+  <meta name="date" content="2026-12-12" />
+  <meta name="source" content="https://docs.citerag.local/ops/deployment-freetier" />
+</head>
+<body>
+  <article>
+    <h1>Free-Tier Cloud Deployment Guide</h1>
+    <p>Version: v1.3 | Date: 2026-12-12 | Status: Active</p>
+
+    <h2>Zero-Cost Hosting Architecture</h2>
+    <p>CiteRAG is engineered to run completely within free tiers for both portfolio hosting and classroom demos. The React static frontend deploys to a global CDN host such as Vercel, Netlify, or Cloudflare Pages. The FastAPI backend container runs on Hugging Face Spaces (Docker SDK) or Render free tier, paired with either Qdrant Cloud free tier or a pre-built embedded local index.</p>
+
+    <h2>Memory and CPU Constraints</h2>
+    <p>On free container hosts, RAM is the primary bottleneck rather than raw CPU speed. Loading both a large embedding model and a heavy cross-encoder simultaneously can exceed tight memory budgets. CiteRAG mitigates out-of-memory crashes through three optimizations:</p>
+    <ul>
+      <li>Use compact models such as <code>BAAI/bge-small-en-v1.5</code> (~130 MB) or the zero-weight built-in local TF-IDF dense fallback when running under strict RAM caps.</li>
+      <li>Pre-compute embeddings and the BM25 index offline during build time; never ingest raw PDFs during container startup.</li>
+      <li>Keep reranking candidate pools capped at 30 fused passages so CPU latency stays responsive.</li>
+    </ul>
+
+    <h2>Free-Tier Resource Comparison Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Recommended Free Option</th>
+          <th>Typical Constraint</th>
+          <th>Fallback Strategy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Frontend Static UI</td>
+          <td>Vercel / Netlify / Cloudflare Pages</td>
+          <td>100 GB bandwidth / month</td>
+          <td>GitHub Pages static build</td>
+        </tr>
+        <tr>
+          <td>Backend Container</td>
+          <td>Hugging Face Spaces (Docker)</td>
+          <td>16 GB RAM on CPU basic, sleeps on idle</td>
+          <td>Local Docker Compose demo</td>
+        </tr>
+        <tr>
+          <td>Vector Storage</td>
+          <td>Qdrant Cloud Free Tier</td>
+          <td>1 GB cluster RAM, single node</td>
+          <td>Embedded local cosine store</td>
+        </tr>
+        <tr>
+          <td>LLM Generation</td>
+          <td>Gemini Free Tier / Groq Free Tier</td>
+          <td>Requests-per-minute (RPM) quota</td>
+          <td>Ollama local or grounded extractive mode</td>
+        </tr>
+        <tr>
+          <td>Tracing &amp; Observability</td>
+          <td>LangSmith Developer Tier</td>
+          <td>Monthly trace retention cap</td>
+          <td>Built-in JSON stage telemetry drawer</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Cold Start Handling</h2>
+    <p>Serverless and free-tier containers spin down after periods of inactivity. CiteRAG exposes a lightweight <code>GET /health</code> endpoint that returns 200 OK with index status, chunk count, and active backend identifiers without triggering any LLM call. The UI gracefully surfaces warm-up status banners while preserving previous chat traces.</p>
+
+    <h2>Deployment Monitoring Checklist</h2>
+    <p>Before announcing a public demo URL, operators must verify CORS allow-lists, confirm <code>eval/baseline.json</code> matches the deployed index commit, execute a smoke test against <code>/api/ask</code> checking the full SSE event sequence, and validate that an unanswerable question triggers abstention with code <code>CRAG-220</code>.</p>
+  </article>
+</body>
+</html>
