@@ -71,7 +71,7 @@ class LLMClient:
         return "extractive"
 
     def _cache_path(self, prompt: str, system: str, provider: str) -> Path:
-        digest = hashlib.sha256(f"{provider}|{system}|{prompt}".encode("utf-8")).hexdigest()[:24]
+        digest = hashlib.sha256(f"{provider}|{system}|{prompt}".encode()).hexdigest()[:24]
         return self.cache_dir / f"{digest}.json"
 
     def _read_cache(self, path: Path) -> dict[str, Any] | None:

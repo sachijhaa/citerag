@@ -61,6 +61,10 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B"]
 ignore = ["B008", "E501"]
 
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"eval/run.py" = ["E402"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

@@ -297,7 +297,7 @@ def chunk_document_structure_aware(
         prose_buffer: list[str] = []
         prose_tokens = 0
 
-        def flush_prose() -> None:
+        def flush_prose(hp: str = heading_path, page_num: int = page_counter) -> None:
             nonlocal chunk_idx, prose_buffer, prose_tokens
             if not prose_buffer:
                 return
@@ -306,17 +306,17 @@ def chunk_document_structure_aware(
                 prose_buffer = []
                 prose_tokens = 0
                 return
-            embedded = f"[{title} | {version}] {heading_path}\n{body}"
+            embedded = f"[{title} | {version}] {hp}\n{body}"
             cid = f"{doc_id}::c{chunk_idx:03d}"
             raw_chunks.append(
                 Chunk(
                     id=cid,
                     doc_id=doc_id,
                     title=title,
-                    heading_path=heading_path,
+                    heading_path=hp,
                     text=body,
                     embedded_text=embedded,
-                    page=page_counter,
+                    page=page_num,
                     source_url=source_url,
                     version=version,
                     date=date,

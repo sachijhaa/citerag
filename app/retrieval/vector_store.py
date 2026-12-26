@@ -64,7 +64,12 @@ class VectorStore:
 
         if self._client is not None and len(chunks) > 0:
             try:
-                from qdrant_client.models import Distance, PayloadSchemaType, PointStruct, VectorParams
+                from qdrant_client.models import (
+                    Distance,
+                    PayloadSchemaType,
+                    PointStruct,
+                    VectorParams,
+                )
 
                 dim = int(self.matrix.shape[1])
                 self._client.recreate_collection(
